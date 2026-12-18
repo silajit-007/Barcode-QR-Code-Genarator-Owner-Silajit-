@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CodeCraft — QR & Barcode Generator</title>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#172033;--muted:#64748b;--accent:#5b5ce2;--line:#e5eaf2;--soft:#eef0ff}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Noto Sans Bengali",sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(120deg,#24265f,#5b5ce2);color:white;padding:28px 20px 58px}
+nav,.wrap{max-width:1050px;margin:auto}nav{display:flex;align-items:center;justify-content:space-between}.brand{font-size:21px;font-weight:800;letter-spacing:.2px}.tag{font-size:12px;background:#ffffff22;padding:7px 11px;border-radius:30px}
+.hero{text-align:center;padding:36px 10px 0}.hero h1{font-size:clamp(28px,5vw,43px);margin:0 0 10px}.hero p{margin:0;color:#e0e3ff}
+.wrap{padding:0 18px;margin-top:-30px}.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 14px 40px #1d2a4410;overflow:hidden}
+.tabs{display:flex;gap:8px;padding:18px 20px;border-bottom:1px solid var(--line);background:#fbfcff}
+.tab{border:0;border-radius:11px;padding:11px 18px;background:transparent;color:var(--muted);font-weight:700;cursor:pointer}.tab.active{background:var(--soft);color:var(--accent)}
+.content{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;padding:26px}
+h2{font-size:19px;margin:0 0 7px}.hint{color:var(--muted);font-size:13px;margin:0 0 20px}
+label{display:block;font-weight:700;font-size:13px;margin:15px 0 7px}
+input,select{width:100%;border:1px solid #d9e0eb;border-radius:10px;padding:12px 13px;font:inherit;color:var(--ink);background:white;outline:none}
+input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #5b5ce21a}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.primary,.secondary{border:0;border-radius:11px;padding:12px 17px;font-weight:750;cursor:pointer}
+.primary{background:var(--accent);color:white;margin-top:19px;width:100%}.primary:hover{background:#4849c8}
+.secondary{background:#eef0f6;color:#334155}.preview{border:1px dashed #cbd5e1;border-radius:16px;min-height:290px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px;text-align:center;background:#fbfcff}
+.preview canvas,.preview svg{max-width:100%;height:auto}.placeholder{color:#94a3b8;font-size:14px}.preview-actions{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-top:17px}
+.note{font-size:12px;color:var(--muted);margin-top:14px;line-height:1.6}.hidden{display:none}
+footer{text-align:center;color:#94a3b8;font-size:12px;padding:25px}
+@media(max-width:720px){.content{grid-template-columns:1fr;padding:20px}.preview{min-height:240px}.tabs{padding:13px;flex-wrap:wrap}.tab{flex:1;padding:10px 8px}.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><nav><div class="brand">✦ CodeCraft</div><span class="tag">FREE TOOL</span></nav>
+<div class="hero"><h1>QR Code & Barcode Generator</h1><p>কয়েক সেকেন্ডেই তৈরি করুন, তারপর ডাউনলোড করুন।</p></div></header>
+<main class="wrap"><section class="panel">
+<div class="tabs"><button class="tab active" id="qrTab" onclick="switchMode('qr')">▦ QR Code</button><button class="tab" id="barTab" onclick="switchMode('bar')">▥ Barcode</button></div>
+<div class="content">
+<div>
+<div id="qrForm"><h2>QR Code তৈরি করুন</h2><p class="hint">লিংক, লেখা বা যোগাযোগের তথ্য লিখুন।</p>
+<label for="qrText">আপনার লেখা বা URL</label><input id="qrText" type="text" placeholder="https://example.com" value="https://example.com">
+<div class="row"><div><label for="qrSize">সাইজ</label><select id="qrSize"><option value="180">ছোট</option><option value="240" selected>মাঝারি</option><option value="320">বড়</option></select></div><div><label for="qrColor">রং</label><select id="qrColor"><option value="#172033">কালো</option><option value="#5b5ce2">বেগুনি</option><option value="#087f5b">সবুজ</option></select></div></div>
+<button class="primary" onclick="makeQR()">QR Code তৈরি করুন</button></div>
+<div id="barForm" class="hidden"><h2>Barcode তৈরি করুন</h2><p class="hint">আপনার পণ্যের নম্বর বা যেকোনো টেক্সট লিখুন।</p>
+<label for="barText">Barcode-এর তথ্য</label><input id="barText" type="text" value="CODE128-12345" placeholder="যেমন: 123456789">
+<div class="row"><div><label for="barFormat">Barcode ধরন</label><select id="barFormat"><option value="CODE128">Code 128 (সবচেয়ে নমনীয়)</option><option value="EAN13">EAN-13 (১৩ সংখ্যার)</option><option value="UPC">UPC (১২ সংখ্যার)</option><option value="CODE39">Code 39</option></select></div><div><label for="barColor">রং</label><select id="barColor"><option value="#172033">কালো</option><option value="#5b5ce2">বেগুনি</option><option value="#087f5b">সবুজ</option></select></div></div>
+<button class="primary" onclick="makeBarcode()">Barcode তৈরি করুন</button></div>
+<p class="note">টিপস: QR Code স্ক্যান করে লিংক বা লেখা খোলা যায়। Barcode সাধারণত পণ্যের নম্বর শনাক্ত করতে ব্যবহৃত হয়।</p>
+</div>
+<div><h2>আপনার প্রিভিউ</h2><p class="hint">তৈরি হওয়া কোড এখানে দেখা যাবে।</p>
+<div class="preview" id="preview"><div class="placeholder">এখানে আপনার QR Code বা Barcode দেখা যাবে</div></div>
+<div class="preview-actions"><button class="secondary" onclick="downloadCode()">⬇ ডাউনলোড PNG</button><button class="secondary" onclick="printCode()">প্রিন্ট করুন</button></div>
+</div></div></section></main><footer>© 2026 CodeCraft · সহজ, দ্রুত এবং বিনামূল্যে</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+<script>
+let mode='qr', currentCanvas=null;
+function switchMode(m){mode=m;document.getElementById('qrForm').classList.toggle('hidden',m!=='qr');document.getElementById('barForm').classList.toggle('hidden',m!=='bar');document.getElementById('qrTab').classList.toggle('active',m==='qr');document.getElementById('barTab').classList.toggle('active',m==='bar');document.getElementById('preview').innerHTML='<div class="placeholder">এখানে আপনার '+(m==='qr'?'QR Code':'Barcode')+' দেখা যাবে</div>';currentCanvas=null;}
+function makeQR(){const value=document.getElementById('qrText').value.trim();if(!value){alert('আগে কিছু লেখা বা URL দিন।');return;}if(!window.QRCode){alert('QR লাইব্রেরি লোড হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।');return;}const size=Number(document.getElementById('qrSize').value),color=document.getElementById('qrColor').value,box=document.getElementById('preview');box.innerHTML='';const holder=document.createElement('div');box.appendChild(holder);new QRCode(holder,{text:value,width:size,height:size,colorDark:color,colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.H});setTimeout(()=>{const c=holder.querySelector('canvas');if(c)currentCanvas=c;else{const img=holder.querySelector('img');if(img){const c2=document.createElement('canvas');c2.width=size;c2.height=size;const ctx=c2.getContext('2d');img.onload=()=>{ctx.drawImage(img,0,0,size,size);currentCanvas=c2;};}}},100);}
+function makeBarcode(){const value=document.getElementById('barText').value.trim();if(!value){alert('আগে Barcode-এর তথ্য লিখুন।');return;}if(!window.JsBarcode){alert('Barcode লাইব্রেরি লোড হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।');return;}const box=document.getElementById('preview');box.innerHTML='';const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');box.appendChild(svg);try{JsBarcode(svg,value,{format:document.getElementById('barFormat').value,lineColor:document.getElementById('barColor').value,background:'#ffffff',width:2,height:90,displayValue:true,margin:10,fontSize:16});currentCanvas=null;const xml=new XMLSerializer().serializeToString(svg);const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=img.width*2;c.height=img.height*2;const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);currentCanvas=c;};img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(xml);}catch(e){box.innerHTML='<p style="color:#dc2626">এই ফরম্যাটে তথ্যটি সঠিক নয়। নম্বর/ফরম্যাট পরীক্ষা করুন।</p>';currentCanvas=null;}}
+function downloadCode(){if(!currentCanvas){alert('আগে একটি কোড তৈরি করুন, তারপর ডাউনলোড করুন।');return;}const a=document.createElement('a');a.download=mode==='qr'?'qrcode.png':'barcode.png';a.href=currentCanvas.toDataURL('image/png');a.click();}
+function printCode(){const box=document.getElementById('preview');if(!box.querySelector('canvas,svg')){alert('আগে একটি কোড তৈরি করুন।');return;}const w=window.open('','_blank');w.document.write('<html><head><title>Print code</title></head><body style="display:flex;justify-content:center;align-items:center;min-height:90vh">'+box.innerHTML+'</body></html>');w.document.close();w.focus();w.print();}
+makeQR();
+</script></body></html>
